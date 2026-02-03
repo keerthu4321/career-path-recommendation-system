@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% block title %}Results | CareerPath Mastery{% endblock %}
+
+{% block content %}
+<section class="py-5" style="margin-top: 80px;">
+    <div class="container py-4">
+        <!-- Progress Bar Section -->
+        <div id="analysisProgressContainer" class="mb-5 animate-fade-up">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-secondary small" id="progressStatus">Analyzing your career path...</span>
+                <span class="text-primary small fw-bold" id="progressPercent">45%</span>
+            </div>
+            <div class="progress bg-dark border border-secondary" style="height: 10px;">
+                <div id="analysisProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
+                    role="progressbar" style="width: 45%; transition: width 0.5s ease;"></div>
+            </div>
+        </div>
+
+        <div class="text-center mb-5 animate-fade-up delay-1">
+            <h2 class="fw-bold">Your Career Match Results</h2>
+            <p class="text-secondary">AI-powered analysis and rule-based learning suggestions matched to your skills.
+            </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <!-- Top Match Card -->
+            <div class="col-lg-12">
+                <div id="mainMatchCard" class="glass-card border-primary border-2 animate-scale delay-2">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <span class="badge bg-primary mb-2" id="matchBadge">--% Match</span>
+                            <h2 class="fw-bold mb-3" id="mainCareerTitle">Analyzing Results...</h2>
+                            <p class="text-secondary" id="careerDescription">Calculating your perfect career fit based
+                                on assessment data...</p>
+                            <div class="d-flex flex-wrap gap-2 mt-4" id="skillTags">
+                                <!-- Tags will be injected here -->
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="p-4 d-flex justify-content-center">
+                                <canvas id="matchChart" width="180" height="180"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mb-5">
+            <h4 class="fw-bold mb-4 animate-fade-up delay-3">Recommended Learning Path</h4>
+
+            <div class="row g-4 justify-content-center" id="resourceContainer">
+                <!-- Skeletons (Initial State) -->
+                {% for i in "1234" %}
+                <div class="col-md-4 col-lg-3 resource-skeleton">
+                    <div class="card bg-dark border-secondary h-100 p-0 overflow-hidden">
+                        <div class="skeleton" style="height: 140px; border-radius: 0;"></div>
+                        <div class="card-body p-3">
+                            <div class="skeleton mb-2" style="height: 20px; width: 80%;"></div>
+                            <div class="skeleton" style="height: 15px; width: 40%;"></div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="mt-5 animate-fade-up delay-6">
+                <button id="downloadPdfBtn" class="btn btn-primary btn-lg px-5">
+                    <i class="fas fa-file-pdf me-2"></i>Download Roadmap (PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+
+        let currentDomain = "";
+        const progressBar = document.getElementById('analysisProgressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressStatus = document.getElementById('progressStatus');
+
+        const updateProgress = (val, text) => {
+            progressBar.style.width = `${val}%`;
+            progressPercent.innerText = `${val}%`;
+            if (text) progressStatus.innerText = text;
+        };
+
+        const showEmptyState = () => {
+            const progressContainer = document.getElementById('analysisProgressContainer');
+            if (progressContainer) progressContainer.classList.add('d-none');
+            document.getElementById('mainMatchCard').innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-clipboard-list fa-3x text-secondary mb-3"></i>
+                    <h3 class="fw-bold mb-3">No Assessment Found</h3>
+                    <p class="text-secondary mb-4">Please complete the initial assessment to see your career results.</p>
+                    <a href="/assessment/" class="btn btn-primary px-5 btn-lg">Start Assessment Now</a>
+                </div>
+            `;
+            document.getElementById('downloadPdfBtn').disabled = true;
+            document.getElementById('resourceContainer').innerHTML = '';
+        };
+
+        const renderResourcesWithDelay = (resources) => {
+            const container = document.getElementById('resourceContainer');
+            container.innerHTML = '';
+
+            if (!resources || resources.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center text-secondary py-4">No specific roadmap available for this domain.</div>';
+                return;
+            }
+
+            resources.forEach((item, index) => {
+                const delayClass = `delay-${index + 1}`;
+                const thumbnailHtml = item.thumbnail
+                    ? `<img src="${item.thumbnail}" class="card-img-top" alt="${item.title}">`
+                    : `<div class="card-img-top d-flex align-items-center justify-content-center bg-secondary" style="height: 140px;">
+                           <i class="fab fa-youtube fa-3x text-white"></i>
+                       </div>`;
+
+                const card = `
+                    <div class="col-md-4 col-lg-3 animate-fade-up ${delayClass}">
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="card bg-dark border-secondary h-100 p-0 overflow-hidden hover-scale text-decoration-none" style="position: relative;">
+                            <div class="badge bg-primary position-absolute top-0 end-0 m-2" style="font-size: 10px; z-index: 2;">${item.difficulty}</div>
+                            ${thumbnailHtml}
+                            <div class="card-body p-3 d-flex flex-column">
+                                <h6 class="text-light mb-auto small fw-bold">${item.title}</h6>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-secondary tiny"><i class="fab fa-youtube text-danger me-1"></i>${item.platform}</span>
+                                    <span class="btn btn-outline-primary btn-sm py-1 px-3" style="font-size: 10px; pointer-events: none;">
+                                        Search <i class="fas fa-search ms-1"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                `;
+                setTimeout(() => {
+                    container.insertAdjacentHTML('beforeend', card);
+                }, index * 150);
+            });
+        };
+
+        // --- Main Execution Flow ---
+        try {
+            updateProgress(60, "Fetching career analysis...");
+
+            const assessRes = await authenticatedFetch('/api/assessment/');
+            const allAssessments = await assessRes.json();
+
+            if (!allAssessments || allAssessments.length === 0) {
+                showEmptyState();
+                return;
+            }
+            const latest = allAssessments[0];
+            currentDomain = latest.prediction;
+
+            updateProgress(85, "Mapping learning resources...");
+
+            // 2. Fetch Resources for that domain
+            const res = await authenticatedFetch(`/api/career/resources/${encodeURIComponent(currentDomain)}/`);
+            const data = await res.json();
+
+            updateProgress(100, "Analysis Complete!");
+            setTimeout(() => {
+                const analysisProgressContainer = document.getElementById('analysisProgressContainer');
+                if (analysisProgressContainer) analysisProgressContainer.classList.add('d-none');
+            }, 800);
+
+            // 3. Update UI
+            document.getElementById('mainCareerTitle').innerText = data.domain;
+            document.getElementById('careerDescription').innerText = `Your skills in Logic (${latest.logical_reasoning}/10) and Coding (${latest.coding_skills}/10) make you an excellent fit for ${data.domain}.`;
+
+            const confidence = (latest.confidence * 100).toFixed(0);
+            document.getElementById('matchBadge').innerText = `${confidence}% Match`;
+            renderChart(parseFloat(confidence));
+
+            // Skill Tags
+            const skillTags = document.getElementById('skillTags');
+            skillTags.innerHTML = '';
+            ['Logic', 'Theory', 'Practicals'].forEach(tag => {
+                skillTags.innerHTML += `<span class="badge rounded-pill bg-dark border border-secondary text-secondary px-3 py-2 small">${tag}</span>`;
+            });
+
+            renderResourcesWithDelay(data.resources);
+
+        } catch (err) {
+            console.error("Results Error:", err);
+            if (err.message === 'NO_TOKEN' || err.message === 'REFRESH_FAILED') {
+                localStorage.removeItem('access_token');
+                localStorage.removeItem('refresh_token');
+                alert("Your session has expired. Please login again.");
+                window.location.href = '/login/';
+            } else {
+                showEmptyState();
+            }
+        }
+
+        function renderChart(confidence) {
+            const chartCanvas = document.getElementById('matchChart');
+            if (!chartCanvas) return;
+            const ctx = chartCanvas.getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Matched', 'Potential'],
+                    datasets: [{
+                        data: [confidence, 100 - confidence],
+                        backgroundColor: ['#007bff', 'rgba(255, 255, 255, 0.05)'],
+                        borderWidth: 0,
+                        circumference: 360,
+                        rotation: 0
+                    }]
+                },
+                options: {
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    responsive: false
+                }
+            });
+        }
+
+        // --- Roadmap PDF Download Flow ---
+        document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('downloadPdfBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Preparing PDF...';
+            btn.disabled = true;
+
+            try {
+                // Using the specific roadmap endpoint
+                const res = await authenticatedFetch(`/api/career/roadmap/pdf/${encodeURIComponent(currentDomain)}/`);
+
+                if (res.ok) {
+                    const blob = await res.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${currentDomain.replace(' ', '_')}_Roadmap.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    a.remove();
+                } else {
+                    const err = await res.json().catch(() => ({}));
+                    alert(`Error: ${err.error || 'Failed to generate roadmap PDF'}`);
+                }
+            } catch (err) {
+                console.error("PDF Download Error:", err);
+                if (err.message === 'NO_TOKEN' || err.message === 'REFRESH_FAILED') {
+                    localStorage.removeItem('access_token');
+                    localStorage.removeItem('refresh_token');
+                    alert("Your session has expired. Please login again.");
+                    window.location.href = '/login/';
+                } else {
+                    alert("An error occurred while connecting to the server.");
+                }
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    });
+</script>
+
+<style>
+    .hover-scale {
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .hover-scale:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+        border-color: #007bff !important;
+    }
+
+    .card-img-top {
+        height: 140px;
+        object-fit: cover;
+    }
+
+    .tiny {
+        font-size: 10px;
+    }
+</style>
+{% endblock %}

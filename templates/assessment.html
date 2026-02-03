@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment | CareerPath Mastery{% endblock %}
+
+{% block content %}
+<section class="py-5" style="margin-top: 80px;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Progress Stepper -->
+                <div class="mb-5">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-secondary small">Step <span id="currentStepHeader">1</span> of 4</span>
+                        <span class="text-secondary small" id="stepName">Academic Profile</span>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar" id="assessmentProgress" role="progressbar" style="width: 25%;"></div>
+                    </div>
+                </div>
+
+                <form id="assessmentForm" class="glass-card animate-fade-up">
+                    <!-- Step 1: Academic Background -->
+                    <div class="step-card active" data-step="1">
+                        <h3 class="fw-bold mb-4">Academic Background</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">High School Percentage (10th)</label>
+                                <input type="number" name="tenth_percentage"
+                                    class="form-control bg-dark text-light border-secondary" placeholder="e.g., 85"
+                                    min="0" max="100" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Senior Secondary (12th)</label>
+                                <input type="number" name="twelfth_percentage"
+                                    class="form-control bg-dark text-light border-secondary" placeholder="e.g., 90"
+                                    min="0" max="100" required>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label">Major/Stream</label>
+                                <select name="stream" class="form-select bg-dark text-light border-secondary" required>
+                                    <option selected disabled value="">Choose your stream...</option>
+                                    <option value="science">Science (PCM/PCB)</option>
+                                    <option value="commerce">Commerce</option>
+                                    <option value="arts">Arts / Humanities</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Technical Skills -->
+                    <div class="step-card" data-step="2">
+                        <h3 class="fw-bold mb-4">Skill Assessment</h3>
+                        <p class="text-secondary mb-4">Rate your proficiency (1-10)</p>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Logical Reasoning</label>
+                                <input type="range" name="logical_reasoning" class="form-range" min="1" max="10"
+                                    step="1" value="5">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Coding/Programming</label>
+                                <input type="range" name="coding_skills" class="form-range" min="1" max="10" step="1"
+                                    value="5">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Communication</label>
+                                <input type="range" name="communication_skills" class="form-range" min="1" max="10"
+                                    step="1" value="5">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Creative Writing</label>
+                                <input type="range" name="creative_writing" class="form-range" min="1" max="10" step="1"
+                                    value="5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Interests & Hobbies -->
+                    <div class="step-card" data-step="3">
+                        <h3 class="fw-bold mb-4">Interests & Hobbies</h3>
+                        <div class="mb-4">
+                            <label class="form-label d-block mb-3">Which of these do you enjoy most?</label>
+                            <div class="row g-3">
+                                <div class="col-6 col-md-4">
+                                    <input type="checkbox" name="interests" value="puzzles" class="btn-check" id="int1"
+                                        autocomplete="off">
+                                    <label class="btn btn-outline-primary w-100" for="int1">Solving Puzzles</label>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <input type="checkbox" name="interests" value="design" class="btn-check" id="int2"
+                                        autocomplete="off">
+                                    <label class="btn btn-outline-primary w-100" for="int2">Designing UI</label>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <input type="checkbox" name="interests" value="speaking" class="btn-check" id="int3"
+                                        autocomplete="off">
+                                    <label class="btn btn-outline-primary w-100" for="int3">Public Speaking</label>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <input type="checkbox" name="interests" value="writing" class="btn-check" id="int4"
+                                        autocomplete="off">
+                                    <label class="btn btn-outline-primary w-100" for="int4">Writing Blogs</label>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <input type="checkbox" name="interests" value="management" class="btn-check"
+                                        id="int5" autocomplete="off">
+                                    <label class="btn btn-outline-primary w-100" for="int5">Managing Teams</label>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <input type="checkbox" name="interests" value="art" class="btn-check" id="int6"
+                                        autocomplete="off">
+                                    <label class="btn btn-outline-primary w-100" for="int6">Music/Art</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Career Goals -->
+                    <div class="step-card" data-step="4">
+                        <h3 class="fw-bold mb-4">Psychometric / Goals</h3>
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Work Environment</label>
+                            <select name="work_environment" class="form-select bg-dark text-light border-secondary">
+                                <option value="remote">Remote / Work from home</option>
+                                <option value="office">Corporate Office</option>
+                                <option value="travel">Travel-based</option>
+                                <option value="startup">Fast-paced Startup</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Where do you see yourself in 5 years?</label>
+                            <textarea name="career_goals" class="form-control bg-dark text-light border-secondary"
+                                rows="3" placeholder="I want to lead technical teams..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="d-flex justify-content-between mt-5">
+                        <button type="button" class="btn btn-outline-secondary px-4" id="prevBtn"
+                            disabled>Previous</button>
+                        <button type="button" class="btn btn-primary px-5" id="nextBtn">Next</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% load static %}
+<script src="{% static 'js/assessment.js' %}"></script>
+{% endblock %}

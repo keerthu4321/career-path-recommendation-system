@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Login | CareerPath Mastery{% endblock %}
+
+{% block content %}
+<section class="auth-container">
+    <div class="container d-flex justify-content-center">
+        <div class="glass-card auth-card animate-scale">
+            <div class="text-center mb-4">
+                <i class="fas fa-user-circle fa-4x text-primary mb-3"></i>
+                <h2 class="fw-bold">Welcome Back</h2>
+                <p class="text-secondary">Login to access your personalized career guidance</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label class="form-label text-secondary">Student ID / Username</label>
+                    <input type="text" name="username" class="form-control bg-dark text-light border-secondary"
+                        placeholder="S123456" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-secondary">Password</label>
+                    <input type="password" name="password" class="form-control bg-dark text-light border-secondary"
+                        placeholder="••••••••" required>
+                    <div class="text-end mt-2">
+                        <a href="#" class="text-primary text-decoration-none small">Forgot password?</a>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 mb-3">Login</button>
+            </form>
+
+            <div class="text-center">
+                <p class="text-secondary small">Don't have an account? <a href="{% url 'register' %}"
+                        class="text-primary text-decoration-none">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% load static %}
+<script src="{% static 'js/auth.js' %}?v=3"></script>
+{% endblock %}

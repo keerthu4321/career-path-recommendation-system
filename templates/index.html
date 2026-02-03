@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}CareerPath Mastery | Discover Your Future{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h1 class="display-3 fw-bold mb-4 animate-fade-up">
+                    Unlock Your <span class="text-primary">Perfect Career</span> Path
+                </h1>
+                <p class="lead text-secondary mb-5 animate-fade-up delay-1">
+                    Using advanced machine learning, we analyze your skills, interests, and academic data <br>
+                    to guide you toward a successful and fulfilling career.
+                </p>
+                <div class="d-flex justify-content-center gap-3 animate-fade-up delay-2">
+                    <a href="{% url 'assessment_page' %}" class="btn btn-primary btn-lg px-5">Take Assessment</a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-5">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5 bg-darker">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold animate-fade-up">Why Choose Us?</h2>
+            <p class="text-secondary animate-fade-up">Our approach combines data science with career psychology.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 animate-scale delay-1">
+                <div class="glass-card text-center h-100">
+                    <div class="icon-box mb-4">
+                        <i class="fas fa-brain fa-3x text-primary animate-float"></i>
+                    </div>
+                    <h3>ML-Powered</h3>
+                    <p class="text-secondary text-sm">Predictions based on validated datasets and traditional ML models.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 animate-scale delay-2">
+                <div class="glass-card text-center h-100">
+                    <div class="icon-box mb-4">
+                        <i class="fas fa-chart-line fa-3x text-primary animate-float"></i>
+                    </div>
+                    <h3>Accurate Insights</h3>
+                    <p class="text-secondary text-sm">Detailed analysis of your strengths, weaknesses, and potential.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 animate-scale delay-3">
+                <div class="glass-card text-center h-100">
+                    <div class="icon-box mb-4">
+                        <i class="fas fa-shield-alt fa-3x text-primary animate-float"></i>
+                    </div>
+                    <h3>Data Privacy</h3>
+                    <p class="text-secondary text-sm">Secure handling of your personal and academic information.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background-color: var(--primary-color); text-align: center; color: white;">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-4">Ready to Start Your Journey?</h2>
+        <a href="{% url 'register' %}" class="btn btn-light btn-lg px-5 fw-bold text-primary">Join Now</a>
+    </div>
+</section>
+{% endblock %}
